@@ -37,7 +37,7 @@ const scholarUrl = (title) =>
 const featuredContainer = document.querySelector('[data-featured-publications]');
 
 if (featuredContainer) {
-  fetch('data/publications.json')
+  fetch('data/publications.json?v=20261226-3')
     .then((response) => {
       if (!response.ok) throw new Error('Publication data could not be loaded.');
       return response.json();

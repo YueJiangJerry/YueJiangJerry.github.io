@@ -76,11 +76,14 @@ if (list) {
     }).join('');
   };
 
-  fetch('data/publications.json')
-    .then((response) => {
+  const embedded = document.getElementById('publication-data');
+  const loadData = embedded
+    ? Promise.resolve().then(() => JSON.parse(embedded.textContent))
+    : fetch('data/publications.json?v=20261226-3').then((response) => {
       if (!response.ok) throw new Error('Publication data could not be loaded.');
       return response.json();
-    })
+    });
+  loadData
     .then((data) => {
       publications = data.publications.sort((a, b) => b.year - a.year || a.number - b.number);
       const years = [...new Set(publications.map((publication) => publication.year))].sort((a, b) => b - a);
@@ -91,7 +94,7 @@ if (list) {
       render();
     })
     .catch(() => {
-      list.innerHTML = '<p>Publication data could not be loaded. Please try again later.</p>';
+      if (!list.querySelector('.publication-item')) list.innerHTML = '<p>Publication data could not be loaded. Please try again later.</p>';
     });
 
   [search, yearFilter, roleFilter].forEach((control) => control.addEventListener('input', render));
